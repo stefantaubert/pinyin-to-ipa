@@ -71,6 +71,18 @@ def test_pinyin_syllabic_consonant_n__tone5() -> None:
   assert result == OrderedSet([("n",)])
 
 
+def test_interjection_yo() -> None:
+  assert pinyin_to_ipa("yo1") == OrderedSet([("j", "ɔ˥")])
+  assert pinyin_to_ipa("yō") == pinyin_to_ipa("yo1")
+  assert pinyin_to_ipa("yo") == OrderedSet([("j", "ɔ")])
+
+
+def test_yo_is_distinct_from_wo_and_o() -> None:
+  assert pinyin_to_ipa("wo1") == OrderedSet([("w", "o˥")])
+  assert pinyin_to_ipa("o1") == OrderedSet([("ɔ˥",)])
+  assert pinyin_to_ipa("yo1") != pinyin_to_ipa("wo1")
+
+
 def test_pinyin_without_initial_tone1() -> None:
   result = pinyin_to_ipa("yuē")
   assert result == OrderedSet([("ɥ", "e˥")])

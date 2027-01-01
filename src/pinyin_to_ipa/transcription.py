@@ -111,7 +111,7 @@ FINAL_MAPPING: Dict[str, List[Tuple[str, ...]]] = {
   # see: https://en.wikipedia.org/wiki/Pinyin "Finals beginning with u- (w-)"
   "uo": [("w", "o0")],  # u̯ɔ
   # Normally uo is written as o after b, p, m, or f
-  # other cases (lo, yo) also considered as [wo]
+  # Other cases such as lo also use [wo].
   "o": [("w", "o0")],  # u̯ɔ
   # Note: Normally ü is written as u after j, q, or x
   #       (the /u/ phoneme never occurs in these positions)
@@ -306,6 +306,9 @@ def pinyin_to_ipa(pinyin: str) -> OrderedSet[Tuple[str, ...]]:
   """
   tone_nr = get_tone(pinyin)
   pinyin_normal = to_normal(pinyin)
+  # Use the existing /jɔ/ interjection for 哟 before strict parsing drops y.
+  if pinyin_normal == "yo":
+    pinyin_normal = "io"
 
   interjection = get_interjection(pinyin_normal)
   if interjection is not None:
